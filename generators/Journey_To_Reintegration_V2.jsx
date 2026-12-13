@@ -13,7 +13,7 @@ var ink=[.07,.16,.19],cream=[.91,.88,.80],side=[.65,.70,.69],roof=[.10,.31,.26],
 function ease(p,t,v){p.setValueAtTime(t,v);var k=p.nearestKeyIndex(t);try{var n=p.isSpatial?1:(v instanceof Array?v.length:1),e=[];for(var i=0;i<n;i++)e.push(new KeyframeEase(0,65));p.setTemporalEaseAtKey(k,e,e);}catch(x){}}
 function reveal(l,s,e){var p=l.property("ADBE Transform Group").property("ADBE Opacity");ease(p,d*s,0);ease(p,d*e,100);}
 var world=c.layers.addNull();world.name="Illustration control";world.property("ADBE Transform Group").property("ADBE Position").setValue([0,0]);world.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([0,0]);
-function gray(col){var y=(.2126*col[0]+.7152*col[1]+.0722*col[2])*.55;return [y,y,y];}
+function gray(col){var y=.2126*col[0]+.7152*col[1]+.0722*col[2];y=y>=.85?1:y*.65;return [y,y,y];}
 function poly(n,pts,col,s,e){col=(n==="Golden approach" || n==="Entrance light")?[1,.82,.40]:gray(col);var l=c.layers.addShape();l.name=n;var g=l.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");var v=g.property("ADBE Vectors Group");var p=v.addProperty("ADBE Vector Shape - Group");var sh=new Shape();sh.vertices=pts;sh.closed=true;var z=[];for(var i=0;i<pts.length;i++)z.push([0,0]);sh.inTangents=z;sh.outTangents=z;p.property("ADBE Vector Shape").setValue(sh);v.addProperty("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color").setValue(col);l.property("ADBE Transform Group").property("ADBE Position").setValue([0,0]);l.setParentWithJump(world);if(s!==undefined)reveal(l,s,e);return l;}
 function P(x,y,z){return [820+x*.88-y*.68,800-x*.28-y*.38-z];}
 function face(n,pts,col,s,e){var q=[];for(var i=0;i<pts.length;i++)q.push(P(pts[i][0],pts[i][1],pts[i][2]));return poly(n,q,col,s,e);}
