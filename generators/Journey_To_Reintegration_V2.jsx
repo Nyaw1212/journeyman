@@ -1,6 +1,6 @@
 #target aftereffects
 (function(){
-var root=Folder.selectDialog("Select segment 8 folder");if(!root)return;
+var root=new Folder("C:/Users/Nyaw/Desktop/nccw AVP/Segment 8");if(!root.exists || !(new File(root.fsName+"/Audio/00.mp3")).exists)root=Folder.selectDialog("Select segment 8 folder");if(!root)return;
 var f=new File(root.fsName+"/Audio/00.mp3");if(!f.exists){alert("Missing Audio/00.mp3");return;}
 app.beginUndoGroup("Segment 8 V2 opening");
 try{
@@ -8,6 +8,7 @@ if(!app.project)app.newProject();
 var a=app.project.importFile(new ImportOptions(f)), d=Math.ceil(a.duration*24)/24;
 var c=app.project.items.addComp("S08_V2_SCENE_00",1920,1080,1,d,24);
 c.bgColor=[.075,.15,.19];c.layers.add(a);
+var bg=c.layers.addSolid([.075,.15,.19],"Background - editable",1920,1080,1,d);bg.moveToEnd();
 var ink=[.07,.16,.19],cream=[.91,.88,.80],side=[.65,.70,.69],roof=[.10,.31,.26],gold=[.88,.69,.36],white=[.97,.95,.89];
 function ease(p,t,v){p.setValueAtTime(t,v);var k=p.nearestKeyIndex(t);try{var n=p.isSpatial?1:(v instanceof Array?v.length:1),e=[];for(var i=0;i<n;i++)e.push(new KeyframeEase(0,65));p.setTemporalEaseAtKey(k,e,e);}catch(x){}}
 function reveal(l,s,e){var p=l.property("ADBE Transform Group").property("ADBE Opacity");ease(p,d*s,0);ease(p,d*e,100);}
@@ -36,6 +37,9 @@ var head=[];for(var i=0;i<20;i++){var t=i*Math.PI/10;head.push([10*Math.cos(t),-
 txt("Opening title","BEYOND RELEASE",1120,290,76,white,.28,.44,false);
 txt("Subtitle","Pre-Release, Post-Release",1125,355,32,white,.40,.55,false);
 txt("Subtitle continuation","and Unified Aftercare",1125,397,32,gold,.43,.58,false);
-var m=new MarkerValue("Scene 00 - Beyond Release");c.markerProperty.setValueAtTime(0,m);c.openInViewer();
+var m=new MarkerValue("Scene 00 - Beyond Release");c.markerProperty.setValueAtTime(0,m);var grade=c.layers.addSolid([1,1,1],"Monochrome to warm - color control",1920,1080,1,d);grade.adjustmentLayer=true;grade.moveToBeginning();
+var tint=grade.property("ADBE Effect Parade").addProperty("ADBE Tint");tint.property(1).setValue([0,0,0]);tint.property(2).setValue([1,1,1]);tint.property(3).setValue(100);
+// Opening stays monochrome. Animate this control in the eventual master near the closing montage.
+world.selected=false;person.selected=false;grade.selected=false;c.openInViewer();
 }catch(e){alert(e.toString()+" line "+e.line);}finally{app.endUndoGroup();}
 })();
