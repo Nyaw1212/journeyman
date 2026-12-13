@@ -7,8 +7,8 @@ try{
 if(!app.project)app.newProject();
 var a=app.project.importFile(new ImportOptions(f)), d=Math.ceil(a.duration*24)/24;
 var c=app.project.items.addComp("S08_V2_SCENE_00",1920,1080,1,d,24);
-c.bgColor=[.03137,.03137,.03137];c.layers.add(a);
-var bg=c.layers.addSolid([.03137,.03137,.03137],"Background - editable",1920,1080,1,d);bg.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([960,540]);bg.property("ADBE Transform Group").property("ADBE Position").setValue([960,540]);bg.moveToEnd();
+c.bgColor=[0,0,0];c.layers.add(a);
+var bg=c.layers.addSolid([0,0,0],"Background - editable",1920,1080,1,d);bg.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([960,540]);bg.property("ADBE Transform Group").property("ADBE Position").setValue([960,540]);bg.moveToEnd();
 var ink=[.07,.16,.19],cream=[.91,.88,.80],side=[.65,.70,.69],roof=[.10,.31,.26],gold=[.88,.69,.36],white=[.97,.95,.89];
 function ease(p,t,v){p.setValueAtTime(t,v);var k=p.nearestKeyIndex(t);try{var n=p.isSpatial?1:(v instanceof Array?v.length:1),e=[];for(var i=0;i<n;i++)e.push(new KeyframeEase(0,65));p.setTemporalEaseAtKey(k,e,e);}catch(x){}}
 function reveal(l,s,e){var p=l.property("ADBE Transform Group").property("ADBE Opacity");ease(p,d*s,0);ease(p,d*e,100);}
@@ -40,6 +40,6 @@ var head=[];for(var i=0;i<20;i++){var t=i*Math.PI/10;head.push([10*Math.cos(t),-
 txt("Opening title","BEYOND RELEASE",1120,290,76,white,.28,.44,false);
 txt("Subtitle","Pre-Release, Post-Release",1125,355,32,white,.40,.55,false);
 txt("Subtitle continuation","and Unified Aftercare",1125,397,32,gold,.43,.58,false);
-var m=new MarkerValue("Scene 00 - Beyond Release");c.markerProperty.setValueAtTime(0,m);for(var k=1;k<=c.numLayers;k++)c.layer(k).selected=false;c.openInViewer();
+var m=new MarkerValue("Scene 00 - Beyond Release");c.markerProperty.setValueAtTime(0,m);world.property("ADBE Transform Group").property("ADBE Position").setValue([-320,0]);for(var k=1;k<=c.numLayers;k++)c.layer(k).selected=false;c.openInViewer();
 }catch(e){alert(e.toString()+" line "+e.line);}finally{app.endUndoGroup();}
 })();
