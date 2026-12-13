@@ -1,0 +1,37 @@
+# Adobe After Effects and rendering artifacts
+*.aep
+*.aepx
+*.aep~
+*.aepx~
+*.aet
+*.aetx
+*.mp4
+*.mov
+*.avi
+*.mxf
+*.wav
+*.mp3
+*.m4a
+
+# Photos and footage (do not commit institutional materials)
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.heic
+*.bmp
+*.webp
+*.psd
+
+# Asset folders
+segment 8/
+Segment_08/
+assets/
+footage/
+render/
+renders/
+
+# Misc
+.DS_Store
+Thumbs.db
